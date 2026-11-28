@@ -1,0 +1,16 @@
+pandas>=2.0.0
+numpy>=1.24.0
+scikit-learn>=1.3.0
+scipy>=1.11.0
+matplotlib>=3.7.0
+
+# Jury dashboard (streamlit run app.py):
+streamlit>=1.50
+plotly>=5.20
+
+# Only for the scrapers in scraping-files/:
+# selenium, webdriver-manager, beautifulsoup4, lxml
+
+# How to run:
+# pip install -r requirements.txt
+# python main.py            (add --models logreg rf for a faster run)

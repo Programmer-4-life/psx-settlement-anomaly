@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.vscode/
+.ipynb_checkpoints/
+# Office lock files
+~$*
+# scratch outputs of main.py (the final run is results_v4_full/)
+results/
+# scraper logs and browser driver files
+scraping-files/*.log
+scraping-files/downloaded_files/

@@ -1,0 +1,364 @@
+[run] started 2026-11-18 20:36:15 | log: E:\00. Master's in AI\Sem 3\Thesis\thesis-code\results_v4_full\run_log_20261118_203615.txt
+[run] settlement lag = 1, returns measured from close of t
+[prep] settlement file: 471,098 rows -> dropped 693 unparsable/out-of-range, 0 conflicting duplicates -> 468,828 rows, 1100 dates
+[prep] settlement validity: 91.3% of 762 symbols have a time-varying ratio -> OK
+[prep] price cleaning: 387,015 rows -> removed rights-letter rows 468 (619 equities kept), stale copies 19,146 (incl. 16 whole copied days), beyond-price-limit 8 -> 367,393
+[prep] fundamentals: 246 June-FY and 170 December-FY (or unclear -> later date) companies; usable 120 days after FY end
+[prep] trading calendar: 920 days with prices; 238 weekdays in range have no prices (holidays + scrape gaps; ~20-25 holidays/year expected)
+
+[prep] merged panel rows=366,484 stocks=570 days=920 (2022-06-01 -> 2026-11-06)
+[prep] settlement missing: 2.4% | fundamentals missing: 38.4%
+[prep] y1: n=365,993 up=0.403 down=0.597 | zero-return (labelled 0) share=0.167
+[prep] y5: n=364,146 up=0.486 down=0.514 | zero-return (labelled 0) share=0.027
+
+[prep] modelling set (warm-up done, both targets known, traded >= 80% of last 20 days) rows=300,157 stocks=568 days=882 (2022-07-21 -> 2026-10-30)
+[prep] settlement missing: 2.0% | fundamentals missing: 33.4%
+[prep] y1: n=300,157 up=0.423 down=0.577 | zero-return (labelled 0) share=0.119
+[prep] y5: n=300,157 up=0.493 down=0.507 | zero-return (labelled 0) share=0.009
+
+[explore] rows used: 274,590 (564 stocks, 881 days)
+      variable price_dir bucket     n  mean_fwd1  mean_fwd5  mean_adj1  mean_adj5
+settlement_z20        up    low 43277    0.00245    0.01043   -0.00038   -0.00541
+settlement_z20        up    mid 44831    0.00508    0.02454    0.00222    0.00888
+settlement_z20        up   high 43484    0.00220    0.01632   -0.00030    0.00321
+settlement_z20      down    low 48253    0.00042    0.01629   -0.00130    0.00213
+settlement_z20      down    mid 46699    0.00174    0.00957   -0.00023   -0.00462
+settlement_z20      down   high 48046    0.00164    0.00732    0.00007   -0.00398
+    volume_z20        up    low 37243   -0.00041    0.00463   -0.00252   -0.00552
+    volume_z20        up    mid 40485    0.00164    0.01456   -0.00114   -0.00017
+    volume_z20        up   high 53864    0.00703    0.02784    0.00390    0.00959
+    volume_z20      down    low 54287   -0.00021    0.00379   -0.00092   -0.00554
+    volume_z20      down    mid 51045    0.00242    0.01275    0.00017   -0.00258
+    volume_z20      down   high 37666    0.00182    0.01932   -0.00078    0.00341
+
+[explore] tests (Holm-adjusted across all 16 ANOVAs):
+      variable price_dir target  anova_p  welch_high_minus_low  welch_p  anova_p_holm  significant_holm_5pct
+settlement_z20        up   fwd1  0.23197              -0.00025  0.31329       1.00000                  False
+settlement_z20        up   adj1  0.28492               0.00008  0.75369       1.00000                  False
+settlement_z20        up   fwd5  0.32910               0.00588  0.32911       1.00000                  False
+settlement_z20        up   adj5  0.31810               0.00862  0.15230       1.00000                  False
+settlement_z20      down   fwd1  0.00000               0.00121  0.00000       0.00000                   True
+settlement_z20      down   adj1  0.00000               0.00137  0.00000       0.00000                   True
+settlement_z20      down   fwd5  0.29554              -0.00898  0.21645       1.00000                  False
+settlement_z20      down   adj5  0.46181              -0.00611  0.39978       1.00000                  False
+    volume_z20        up   fwd1  0.00014               0.00745  0.00007       0.00164                   True
+    volume_z20        up   adj1  0.00095               0.00642  0.00058       0.01043                   True
+    volume_z20        up   fwd5  0.04619               0.02321  0.00780       0.41573                  False
+    volume_z20        up   adj5  0.25734               0.01512  0.08253       1.00000                  False
+    volume_z20      down   fwd1  0.00000               0.00203  0.00000       0.00000                   True
+    volume_z20      down   adj1  0.00000               0.00014  0.52100       0.00000                   True
+    volume_z20      down   fwd5  0.03912               0.01552  0.08013       0.39118                  False
+    volume_z20      down   adj5  0.35197               0.00894  0.31245       1.00000                  False
+
+[explore] VERDICT: these settlement comparisons survive Holm correction (still pooled stock-days, so p-values are optimistic):
+       variable price_dir target      anova_p  welch_high_minus_low      welch_p  anova_p_holm  significant_holm_5pct
+settlement_z20      down   fwd1 1.943406e-11              0.001213 6.817492e-09  2.720769e-10                   True
+settlement_z20      down   adj1 1.303164e-11              0.001371 1.356266e-11  1.954746e-10                   True
+[train:walkforward] y1: 30 folds over 882 days (min_train=252, test_days=21, embargo=1)
+[train:walkforward] y1 logreg A_full/A      done in    81s
+[train:walkforward] y1 logreg A_full/A+C    done in    84s
+[train:walkforward] y1 logreg A_full/A+B    done in    83s
+[train:walkforward] y1 logreg A_full/A+B+C  done in   104s
+[train:walkforward] y1 logreg A_full/B+C    done in    22s
+[train:walkforward] y1 logreg A_lean/A      done in    21s
+[train:walkforward] y1 logreg A_lean/A+C    done in    32s
+[train:walkforward] y1 logreg A_lean/A+B    done in    32s
+[train:walkforward] y1 logreg A_lean/A+B+C  done in    37s
+[train:walkforward] y1 logreg done
+[train:walkforward] y1 rf     A_full/A      done in  7553s
+[train:walkforward] y1 rf     A_full/A+C    done in  1470s
+[train:walkforward] y1 rf     A_full/A+B    done in  1234s
+[train:walkforward] y1 rf     A_full/A+B+C  done in  1328s
+[train:walkforward] y1 rf     A_full/B+C    done in   645s
+[train:walkforward] y1 rf     A_lean/A      done in   804s
+[train:walkforward] y1 rf     A_lean/A+C    done in   842s
+[train:walkforward] y1 rf     A_lean/A+B    done in   944s
+[train:walkforward] y1 rf     A_lean/A+B+C  done in  1001s
+[train:walkforward] y1 rf done
+[train:walkforward] y1 gb     A_full/A      done in   164s
+[train:walkforward] y1 gb     A_full/A+C    done in   190s
+[train:walkforward] y1 gb     A_full/A+B    done in   186s
+[train:walkforward] y1 gb     A_full/A+B+C  done in   213s
+[train:walkforward] y1 gb     A_full/B+C    done in    87s
+[train:walkforward] y1 gb     A_lean/A      done in    90s
+[train:walkforward] y1 gb     A_lean/A+C    done in   119s
+[train:walkforward] y1 gb     A_lean/A+B    done in   114s
+[train:walkforward] y1 gb     A_lean/A+B+C  done in   145s
+[train:walkforward] y1 gb done
+[train:walkforward] y5: 30 folds over 882 days (min_train=252, test_days=21, embargo=5)
+[train:walkforward] y5 logreg A_full/A      done in    69s
+[train:walkforward] y5 logreg A_full/A+C    done in    76s
+[train:walkforward] y5 logreg A_full/A+B    done in    79s
+[train:walkforward] y5 logreg A_full/A+B+C  done in    96s
+[train:walkforward] y5 logreg A_full/B+C    done in    20s
+[train:walkforward] y5 logreg A_lean/A      done in    19s
+[train:walkforward] y5 logreg A_lean/A+C    done in    29s
+[train:walkforward] y5 logreg A_lean/A+B    done in    29s
+[train:walkforward] y5 logreg A_lean/A+B+C  done in    34s
+[train:walkforward] y5 logreg done
+[train:walkforward] y5 rf     A_full/A      done in  1194s
+[train:walkforward] y5 rf     A_full/A+C    done in  1283s
+[train:walkforward] y5 rf     A_full/A+B    done in  1198s
+[train:walkforward] y5 rf     A_full/A+B+C  done in  1297s
+[train:walkforward] y5 rf     A_full/B+C    done in   633s
+[train:walkforward] y5 rf     A_lean/A      done in   798s
+[train:walkforward] y5 rf     A_lean/A+C    done in   823s
+[train:walkforward] y5 rf     A_lean/A+B    done in   939s
+[train:walkforward] y5 rf     A_lean/A+B+C  done in   988s
+[train:walkforward] y5 rf done
+[train:walkforward] y5 gb     A_full/A      done in   163s
+[train:walkforward] y5 gb     A_full/A+C    done in   190s
+[train:walkforward] y5 gb     A_full/A+B    done in   186s
+[train:walkforward] y5 gb     A_full/A+B+C  done in   212s
+[train:walkforward] y5 gb     A_full/B+C    done in   103s
+[train:walkforward] y5 gb     A_lean/A      done in    92s
+[train:walkforward] y5 gb     A_lean/A+C    done in   120s
+[train:walkforward] y5 gb     A_lean/A+B    done in   118s
+[train:walkforward] y5 gb     A_lean/A+B+C  done in   144s
+[train:walkforward] y5 gb done
+[train:split8020] y1: 1 folds over 882 days (min_train=252, test_days=21, embargo=1)
+[train:split8020] y1 logreg A_full/A      done in     3s
+[train:split8020] y1 logreg A_full/A+C    done in     4s
+[train:split8020] y1 logreg A_full/A+B    done in     4s
+[train:split8020] y1 logreg A_full/A+B+C  done in     5s
+[train:split8020] y1 logreg A_full/B+C    done in     1s
+[train:split8020] y1 logreg A_lean/A      done in     1s
+[train:split8020] y1 logreg A_lean/A+C    done in     2s
+[train:split8020] y1 logreg A_lean/A+B    done in     2s
+[train:split8020] y1 logreg A_lean/A+B+C  done in     2s
+[train:split8020] y1 logreg done
+[train:split8020] y1 rf     A_full/A      done in    57s
+[train:split8020] y1 rf     A_full/A+C    done in    61s
+[train:split8020] y1 rf     A_full/A+B    done in    56s
+[train:split8020] y1 rf     A_full/A+B+C  done in    62s
+[train:split8020] y1 rf     A_full/B+C    done in    30s
+[train:split8020] y1 rf     A_lean/A      done in    38s
+[train:split8020] y1 rf     A_lean/A+C    done in    40s
+[train:split8020] y1 rf     A_lean/A+B    done in    44s
+[train:split8020] y1 rf     A_lean/A+B+C  done in    47s
+[train:split8020] y1 rf done
+[train:split8020] y1 gb     A_full/A      done in     8s
+[train:split8020] y1 gb     A_full/A+C    done in     9s
+[train:split8020] y1 gb     A_full/A+B    done in     9s
+[train:split8020] y1 gb     A_full/A+B+C  done in    11s
+[train:split8020] y1 gb     A_full/B+C    done in     5s
+[train:split8020] y1 gb     A_lean/A      done in     5s
+[train:split8020] y1 gb     A_lean/A+C    done in     6s
+[train:split8020] y1 gb     A_lean/A+B    done in     6s
+[train:split8020] y1 gb     A_lean/A+B+C  done in     7s
+[train:split8020] y1 gb done
+[train:split8020] y5: 1 folds over 882 days (min_train=252, test_days=21, embargo=5)
+[train:split8020] y5 logreg A_full/A      done in     3s
+[train:split8020] y5 logreg A_full/A+C    done in     3s
+[train:split8020] y5 logreg A_full/A+B    done in     3s
+[train:split8020] y5 logreg A_full/A+B+C  done in     5s
+[train:split8020] y5 logreg A_full/B+C    done in     1s
+[train:split8020] y5 logreg A_lean/A      done in     1s
+[train:split8020] y5 logreg A_lean/A+C    done in     2s
+[train:split8020] y5 logreg A_lean/A+B    done in     1s
+[train:split8020] y5 logreg A_lean/A+B+C  done in     2s
+[train:split8020] y5 logreg done
+[train:split8020] y5 rf     A_full/A      done in    55s
+[train:split8020] y5 rf     A_full/A+C    done in    61s
+[train:split8020] y5 rf     A_full/A+B    done in    57s
+[train:split8020] y5 rf     A_full/A+B+C  done in    61s
+[train:split8020] y5 rf     A_full/B+C    done in    30s
+[train:split8020] y5 rf     A_lean/A      done in    37s
+[train:split8020] y5 rf     A_lean/A+C    done in    39s
+[train:split8020] y5 rf     A_lean/A+B    done in    44s
+[train:split8020] y5 rf     A_lean/A+B+C  done in    47s
+[train:split8020] y5 rf done
+[train:split8020] y5 gb     A_full/A      done in     8s
+[train:split8020] y5 gb     A_full/A+C    done in    10s
+[train:split8020] y5 gb     A_full/A+B    done in     9s
+[train:split8020] y5 gb     A_full/A+B+C  done in    11s
+[train:split8020] y5 gb     A_full/B+C    done in     5s
+[train:split8020] y5 gb     A_lean/A      done in     5s
+[train:split8020] y5 gb     A_lean/A+C    done in     6s
+[train:split8020] y5 gb     A_lean/A+B    done in     6s
+[train:split8020] y5 gb     A_lean/A+B+C  done in     7s
+[train:split8020] y5 gb done
+
+=== WALK-FORWARD metrics (pooled out-of-sample) ===
+horizon  model A_variant feature_set  accuracy  precision  recall     f1  balanced_acc  roc_auc  fold_auc_mean  majority_acc
+     y1 logreg    A_full           A    0.5333     0.4584  0.4830 0.4704        0.5270   0.5411         0.5453        0.5709
+     y1 logreg    A_full         A+C    0.5319     0.4587  0.5041 0.4803        0.5285   0.5415         0.5462        0.5709
+     y1 logreg    A_full         A+B    0.5340     0.4597  0.4905 0.4746        0.5286   0.5455         0.5489        0.5709
+     y1 logreg    A_full       A+B+C    0.5324     0.4595  0.5088 0.4829        0.5295   0.5458         0.5496        0.5709
+     y1 logreg    A_full         B+C    0.5106     0.4447  0.5654 0.4978        0.5174   0.5284         0.5275        0.5709
+     y1 logreg    A_lean           A    0.5259     0.4514  0.4870 0.4685        0.5211   0.5339         0.5340        0.5709
+     y1 logreg    A_lean         A+C    0.5208     0.4505  0.5313 0.4876        0.5221   0.5335         0.5348        0.5709
+     y1 logreg    A_lean         A+B    0.5253     0.4524  0.5055 0.4775        0.5228   0.5384         0.5379        0.5709
+     y1 logreg    A_lean       A+B+C    0.5223     0.4523  0.5372 0.4911        0.5241   0.5384         0.5388        0.5709
+     y1 logreg    A_lean         B+C    0.5106     0.4447  0.5654 0.4978        0.5174   0.5284         0.5275        0.5709
+     y1     rf    A_full           A    0.5462     0.4726  0.4961 0.4840        0.5400   0.5602         0.5645        0.5709
+     y1     rf    A_full         A+C    0.5461     0.4730  0.5056 0.4888        0.5411   0.5604         0.5647        0.5709
+     y1     rf    A_full         A+B    0.5468     0.4739  0.5086 0.4906        0.5421   0.5655         0.5691        0.5709
+     y1     rf    A_full       A+B+C    0.5472     0.4745  0.5137 0.4933        0.5430   0.5656         0.5692        0.5709
+     y1     rf    A_full         B+C    0.5145     0.4525  0.6260 0.5253        0.5284   0.5415         0.5411        0.5709
+     y1     rf    A_lean           A    0.5466     0.4731  0.4966 0.4845        0.5404   0.5629         0.5644        0.5709
+     y1     rf    A_lean         A+C    0.5457     0.4722  0.4972 0.4844        0.5397   0.5613         0.5638        0.5709
+     y1     rf    A_lean         A+B    0.5465     0.4739  0.5153 0.4937        0.5427   0.5690         0.5703        0.5709
+     y1     rf    A_lean       A+B+C    0.5449     0.4726  0.5230 0.4965        0.5421   0.5678         0.5699        0.5709
+     y1     rf    A_lean         B+C    0.5145     0.4525  0.6260 0.5253        0.5284   0.5415         0.5411        0.5709
+     y1     gb    A_full           A    0.5434     0.4705  0.5102 0.4895        0.5393   0.5604         0.5630        0.5709
+     y1     gb    A_full         A+C    0.5414     0.4694  0.5279 0.4970        0.5397   0.5596         0.5629        0.5709
+     y1     gb    A_full         A+B    0.5474     0.4748  0.5156 0.4944        0.5435   0.5673         0.5692        0.5709
+     y1     gb    A_full       A+B+C    0.5443     0.4725  0.5336 0.5012        0.5429   0.5662         0.5688        0.5709
+     y1     gb    A_full         B+C    0.5126     0.4521  0.6411 0.5303        0.5286   0.5422         0.5407        0.5709
+     y1     gb    A_lean           A    0.5439     0.4718  0.5263 0.4976        0.5417   0.5650         0.5656        0.5709
+     y1     gb    A_lean         A+C    0.5408     0.4702  0.5532 0.5084        0.5423   0.5643         0.5658        0.5709
+     y1     gb    A_lean         A+B    0.5495     0.4777  0.5337 0.5042        0.5476   0.5727         0.5726        0.5709
+     y1     gb    A_lean       A+B+C    0.5449     0.4745  0.5637 0.5153        0.5473   0.5722         0.5727        0.5709
+     y1     gb    A_lean         B+C    0.5126     0.4521  0.6411 0.5303        0.5286   0.5422         0.5407        0.5709
+     y5 logreg    A_full           A    0.5269     0.5292  0.5003 0.5143        0.5270   0.5371         0.5471        0.5007
+     y5 logreg    A_full         A+C    0.5257     0.5259  0.5345 0.5302        0.5257   0.5367         0.5464        0.5007
+     y5 logreg    A_full         A+B    0.5281     0.5311  0.4920 0.5108        0.5282   0.5392         0.5485        0.5007
+     y5 logreg    A_full       A+B+C    0.5270     0.5278  0.5263 0.5270        0.5270   0.5386         0.5481        0.5007
+     y5 logreg    A_full         B+C    0.5126     0.5117  0.5810 0.5441        0.5125   0.5186         0.5149        0.5007
+     y5 logreg    A_lean           A    0.5158     0.5179  0.4752 0.4956        0.5158   0.5237         0.5222        0.5007
+     y5 logreg    A_lean         A+C    0.5162     0.5153  0.5675 0.5401        0.5161   0.5236         0.5224        0.5007
+     y5 logreg    A_lean         A+B    0.5176     0.5200  0.4734 0.4956        0.5176   0.5271         0.5261        0.5007
+     y5 logreg    A_lean       A+B+C    0.5178     0.5174  0.5500 0.5332        0.5178   0.5268         0.5263        0.5007
+     y5 logreg    A_lean         B+C    0.5126     0.5117  0.5810 0.5441        0.5125   0.5186         0.5149        0.5007
+     y5     rf    A_full           A    0.5270     0.5312  0.4715 0.4996        0.5271   0.5378         0.5496        0.5007
+     y5     rf    A_full         A+C    0.5279     0.5296  0.5106 0.5199        0.5279   0.5383         0.5494        0.5007
+     y5     rf    A_full         A+B    0.5290     0.5339  0.4661 0.4977        0.5290   0.5402         0.5511        0.5007
+     y5     rf    A_full       A+B+C    0.5283     0.5303  0.5066 0.5182        0.5283   0.5395         0.5500        0.5007
+     y5     rf    A_full         B+C    0.5215     0.5244  0.4760 0.4990        0.5215   0.5289         0.5253        0.5007
+     y5     rf    A_lean           A    0.5214     0.5251  0.4622 0.4917        0.5215   0.5342         0.5377        0.5007
+     y5     rf    A_lean         A+C    0.5258     0.5286  0.4889 0.5080        0.5259   0.5358         0.5394        0.5007
+     y5     rf    A_lean         A+B    0.5263     0.5317  0.4530 0.4892        0.5265   0.5388         0.5411        0.5007
+     y5     rf    A_lean       A+B+C    0.5251     0.5277  0.4896 0.5080        0.5251   0.5372         0.5405        0.5007
+     y5     rf    A_lean         B+C    0.5215     0.5244  0.4760 0.4990        0.5215   0.5289         0.5253        0.5007
+     y5     gb    A_full           A    0.5271     0.5305  0.4834 0.5059        0.5272   0.5402         0.5511        0.5007
+     y5     gb    A_full         A+C    0.5282     0.5299  0.5114 0.5205        0.5283   0.5392         0.5494        0.5007
+     y5     gb    A_full         A+B    0.5306     0.5352  0.4759 0.5038        0.5307   0.5445         0.5537        0.5007
+     y5     gb    A_full       A+B+C    0.5293     0.5315  0.5057 0.5183        0.5294   0.5425         0.5518        0.5007
+     y5     gb    A_full         B+C    0.5196     0.5226  0.4695 0.4946        0.5197   0.5260         0.5211        0.5007
+     y5     gb    A_lean           A    0.5234     0.5271  0.4688 0.4962        0.5235   0.5355         0.5402        0.5007
+     y5     gb    A_lean         A+C    0.5238     0.5259  0.4968 0.5109        0.5239   0.5356         0.5408        0.5007
+     y5     gb    A_lean         A+B    0.5271     0.5329  0.4494 0.4876        0.5272   0.5409         0.5442        0.5007
+     y5     gb    A_lean       A+B+C    0.5265     0.5292  0.4919 0.5099        0.5266   0.5392         0.5431        0.5007
+     y5     gb    A_lean         B+C    0.5196     0.5226  0.4695 0.4946        0.5197   0.5260         0.5211        0.5007
+
+=== Baseline vs enhanced (walk-forward) ===
+horizon  model A_variant baseline enhanced   d_acc    d_f1   d_auc  folds_enh_better  n_folds  wilcoxon_p  mcnemar_p_holm  enhanced_wins
+     y1 logreg    A_full        A      A+B  0.0007  0.0043  0.0044                22       30      0.0020          1.0000          False
+     y1 logreg    A_full      A+C    A+B+C  0.0005  0.0026  0.0043                23       30      0.0024          1.0000          False
+     y1 logreg    A_full        A      A+C -0.0014  0.0100  0.0004                21       30      0.0345          0.2372          False
+     y1 logreg    A_full        A    A+B+C -0.0009  0.0125  0.0047                22       30      0.0010          1.0000          False
+     y1 logreg    A_lean        A      A+B -0.0007  0.0090  0.0044                22       30      0.0054          1.0000          False
+     y1 logreg    A_lean      A+C    A+B+C  0.0015  0.0035  0.0049                22       30      0.0020          1.0000          False
+     y1 logreg    A_lean        A      A+C -0.0051  0.0190 -0.0005                18       30      0.1981          0.0000          False
+     y1 logreg    A_lean        A    A+B+C -0.0036  0.0226  0.0044                22       30      0.0026          0.0019          False
+     y1     rf    A_full        A      A+B  0.0006  0.0066  0.0052                26       30      0.0000          1.0000          False
+     y1     rf    A_full      A+C    A+B+C  0.0010  0.0045  0.0052                25       30      0.0000          1.0000          False
+     y1     rf    A_full        A      A+C -0.0000  0.0047  0.0002                19       30      0.3387          1.0000          False
+     y1     rf    A_full        A    A+B+C  0.0010  0.0093  0.0054                27       30      0.0000          1.0000          False
+     y1     rf    A_lean        A      A+B -0.0001  0.0092  0.0061                26       30      0.0000          1.0000          False
+     y1     rf    A_lean      A+C    A+B+C -0.0009  0.0121  0.0065                28       30      0.0000          1.0000          False
+     y1     rf    A_lean        A      A+C -0.0009 -0.0002 -0.0016                13       30      0.5291          1.0000          False
+     y1     rf    A_lean        A    A+B+C -0.0018  0.0119  0.0049                24       30      0.0000          0.8848          False
+     y1     gb    A_full        A      A+B  0.0040  0.0048  0.0069                25       30      0.0000          0.0000           True
+     y1     gb    A_full      A+C    A+B+C  0.0029  0.0043  0.0066                26       30      0.0000          0.0005           True
+     y1     gb    A_full        A      A+C -0.0020  0.0074 -0.0008                15       30      0.8553          0.0556          False
+     y1     gb    A_full        A    A+B+C  0.0009  0.0117  0.0059                27       30      0.0000          1.0000          False
+     y1     gb    A_lean        A      A+B  0.0056  0.0066  0.0078                27       30      0.0000          0.0000           True
+     y1     gb    A_lean      A+C    A+B+C  0.0041  0.0069  0.0079                27       30      0.0000          0.0000           True
+     y1     gb    A_lean        A      A+C -0.0031  0.0108 -0.0007                15       30      0.8236          0.0010          False
+     y1     gb    A_lean        A    A+B+C  0.0010  0.0177  0.0073                26       30      0.0000          1.0000          False
+     y5 logreg    A_full        A      A+B  0.0012 -0.0035  0.0020                18       30      0.1048          0.7361          False
+     y5 logreg    A_full      A+C    A+B+C  0.0013 -0.0032  0.0019                20       30      0.0497          0.4688          False
+     y5 logreg    A_full        A      A+C -0.0012  0.0159 -0.0005                14       30      0.4771          0.8704          False
+     y5 logreg    A_full        A    A+B+C  0.0001  0.0127  0.0015                15       30      0.5291          1.0000          False
+     y5 logreg    A_lean        A      A+B  0.0018 -0.0000  0.0034                20       30      0.0066          0.5899          False
+     y5 logreg    A_lean      A+C    A+B+C  0.0016 -0.0069  0.0032                21       30      0.0040          0.7272          False
+     y5 logreg    A_lean        A      A+C  0.0004  0.0445 -0.0001                16       30      0.7922          1.0000          False
+     y5 logreg    A_lean        A    A+B+C  0.0020  0.0376  0.0031                18       30      0.0577          0.7272          False
+     y5     rf    A_full        A      A+B  0.0019 -0.0019  0.0024                23       30      0.0345          0.0330           True
+     y5     rf    A_full      A+C    A+B+C  0.0004 -0.0017  0.0012                21       30      0.2206          1.0000          False
+     y5     rf    A_full        A      A+C  0.0008  0.0204  0.0005                14       30      0.7766          1.0000          False
+     y5     rf    A_full        A    A+B+C  0.0013  0.0186  0.0017                16       30      0.9032          1.0000          False
+     y5     rf    A_lean        A      A+B  0.0050 -0.0024  0.0046                23       30      0.0032          0.0000           True
+     y5     rf    A_lean      A+C    A+B+C -0.0008 -0.0000  0.0014                17       30      0.1191          1.0000          False
+     y5     rf    A_lean        A      A+C  0.0044  0.0164  0.0015                19       30      0.3492          0.0004          False
+     y5     rf    A_lean        A    A+B+C  0.0037  0.0163  0.0029                20       30      0.1579          0.0108          False
+     y5     gb    A_full        A      A+B  0.0035 -0.0021  0.0043                24       30      0.0087          0.0000           True
+     y5     gb    A_full      A+C    A+B+C  0.0011 -0.0022  0.0034                22       30      0.0028          1.0000          False
+     y5     gb    A_full        A      A+C  0.0011  0.0146 -0.0011                14       30      0.4400          1.0000          False
+     y5     gb    A_full        A    A+B+C  0.0022  0.0125  0.0023                19       30      0.4161          0.2258          False
+     y5     gb    A_lean        A      A+B  0.0037 -0.0086  0.0054                23       30      0.0197          0.0006           True
+     y5     gb    A_lean      A+C    A+B+C  0.0027 -0.0010  0.0035                22       30      0.0345          0.0156           True
+     y5     gb    A_lean        A      A+C  0.0004  0.0147  0.0002                17       30      0.5028          1.0000          False
+     y5     gb    A_lean        A    A+B+C  0.0031  0.0137  0.0037                19       30      0.1094          0.0620          False
+
+=== Baseline vs enhanced (paper-style 80/20) ===
+horizon  model A_variant baseline enhanced   d_acc    d_f1   d_auc  folds_enh_better  n_folds  wilcoxon_p  mcnemar_p_holm  enhanced_wins
+     y1 logreg    A_full        A      A+B  0.0009  0.0037  0.0053                 1        1         NaN          1.0000          False
+     y1 logreg    A_full      A+C    A+B+C  0.0019  0.0019  0.0057                 1        1         NaN          1.0000          False
+     y1 logreg    A_full        A      A+C -0.0029  0.0132  0.0011                 1        1         NaN          0.0353          False
+     y1 logreg    A_full        A    A+B+C -0.0010  0.0152  0.0068                 1        1         NaN          1.0000          False
+     y1 logreg    A_lean        A      A+B -0.0011  0.0064  0.0049                 1        1         NaN          1.0000          False
+     y1 logreg    A_lean      A+C    A+B+C  0.0016 -0.0007  0.0053                 1        1         NaN          1.0000          False
+     y1 logreg    A_lean        A      A+C -0.0059  0.0219  0.0008                 1        1         NaN          0.0000          False
+     y1 logreg    A_lean        A    A+B+C -0.0043  0.0212  0.0061                 1        1         NaN          0.2187          False
+     y1     rf    A_full        A      A+B  0.0007  0.0089  0.0045                 1        1         NaN          1.0000          False
+     y1     rf    A_full      A+C    A+B+C  0.0026  0.0080  0.0071                 1        1         NaN          0.2608          False
+     y1     rf    A_full        A      A+C -0.0011  0.0027 -0.0011                 0        1         NaN          1.0000          False
+     y1     rf    A_full        A    A+B+C  0.0015  0.0106  0.0060                 1        1         NaN          1.0000          False
+     y1     rf    A_lean        A      A+B  0.0006  0.0115  0.0064                 1        1         NaN          1.0000          False
+     y1     rf    A_lean      A+C    A+B+C -0.0029  0.0119  0.0064                 1        1         NaN          0.5897          False
+     y1     rf    A_lean        A      A+C  0.0037 -0.0023 -0.0002                 0        1         NaN          0.2207          False
+     y1     rf    A_lean        A    A+B+C  0.0008  0.0096  0.0062                 1        1         NaN          1.0000          False
+     y1     gb    A_full        A      A+B  0.0051  0.0057  0.0077                 1        1         NaN          0.0009           True
+     y1     gb    A_full      A+C    A+B+C  0.0068  0.0117  0.0111                 1        1         NaN          0.0000           True
+     y1     gb    A_full        A      A+C -0.0019  0.0078 -0.0014                 0        1         NaN          1.0000          False
+     y1     gb    A_full        A    A+B+C  0.0049  0.0194  0.0097                 1        1         NaN          0.0086           True
+     y1     gb    A_lean        A      A+B  0.0049  0.0058  0.0094                 1        1         NaN          0.0134           True
+     y1     gb    A_lean      A+C    A+B+C  0.0069  0.0086  0.0097                 1        1         NaN          0.0000           True
+     y1     gb    A_lean        A      A+C -0.0044  0.0075 -0.0002                 0        1         NaN          0.0077          False
+     y1     gb    A_lean        A    A+B+C  0.0025  0.0161  0.0096                 1        1         NaN          1.0000          False
+     y5 logreg    A_full        A      A+B  0.0010 -0.0075  0.0015                 1        1         NaN          1.0000          False
+     y5 logreg    A_full      A+C    A+B+C  0.0015 -0.0066  0.0017                 1        1         NaN          1.0000          False
+     y5 logreg    A_full        A      A+C -0.0001  0.0110  0.0004                 1        1         NaN          1.0000          False
+     y5 logreg    A_full        A    A+B+C  0.0014  0.0044  0.0021                 1        1         NaN          1.0000          False
+     y5 logreg    A_lean        A      A+B  0.0010 -0.0041  0.0013                 1        1         NaN          1.0000          False
+     y5 logreg    A_lean      A+C    A+B+C  0.0051 -0.0088  0.0021                 1        1         NaN          0.0082           True
+     y5 logreg    A_lean        A      A+C -0.0051  0.0279  0.0001                 1        1         NaN          0.0114          False
+     y5 logreg    A_lean        A    A+B+C  0.0000  0.0191  0.0022                 1        1         NaN          1.0000          False
+     y5     rf    A_full        A      A+B  0.0030 -0.0087  0.0025                 1        1         NaN          0.2007          False
+     y5     rf    A_full      A+C    A+B+C -0.0014 -0.0026 -0.0002                 0        1         NaN          1.0000          False
+     y5     rf    A_full        A      A+C  0.0038  0.0044  0.0030                 1        1         NaN          0.1456          False
+     y5     rf    A_full        A    A+B+C  0.0024  0.0018  0.0028                 1        1         NaN          1.0000          False
+     y5     rf    A_lean        A      A+B  0.0026 -0.0189  0.0018                 1        1         NaN          1.0000          False
+     y5     rf    A_lean      A+C    A+B+C  0.0007 -0.0004  0.0001                 1        1         NaN          1.0000          False
+     y5     rf    A_lean        A      A+C  0.0096 -0.0109  0.0051                 1        1         NaN          0.0000           True
+     y5     rf    A_lean        A    A+B+C  0.0102 -0.0113  0.0052                 1        1         NaN          0.0000           True
+     y5     gb    A_full        A      A+B  0.0040 -0.0075  0.0024                 1        1         NaN          0.0377           True
+     y5     gb    A_full      A+C    A+B+C  0.0023 -0.0085  0.0019                 1        1         NaN          1.0000          False
+     y5     gb    A_full        A      A+C  0.0004  0.0085  0.0017                 1        1         NaN          1.0000          False
+     y5     gb    A_full        A    A+B+C  0.0027 -0.0000  0.0036                 1        1         NaN          1.0000          False
+     y5     gb    A_lean        A      A+B  0.0017 -0.0254  0.0023                 1        1         NaN          1.0000          False
+     y5     gb    A_lean      A+C    A+B+C  0.0010 -0.0123  0.0002                 1        1         NaN          1.0000          False
+     y5     gb    A_lean        A      A+C  0.0053  0.0080  0.0050                 1        1         NaN          0.0353           True
+     y5     gb    A_lean        A    A+B+C  0.0063 -0.0042  0.0052                 1        1         NaN          0.0086           True
+[H1] A+B vs A (settlement added to technical): enhanced wins 6/12
+[H1] A+B+C vs A+C (settlement added to technical+fundamental): enhanced wins 3/12
+[signal] y1: training the DOWN model (logreg/A_full/A) on 30 walk-forward folds ...
+
+[signal] y1: config = ('logreg', 'A_full', 'A') (val AUC 0.5385); BUY if p_up >= 0.6101, SELL if p_down >= 0.5976; liquid evaluation rows = 47,455 of 140,956; cost=50.0bps per trade
+[signal] y5: training the DOWN model (gb/A_full/A+B) on 30 walk-forward folds ...
+
+[signal] y5: config = ('gb', 'A_full', 'A+B') (val AUC 0.5407); BUY if p_up >= 0.6482, SELL if p_down >= 0.6381; liquid evaluation rows = 47,089 of 140,126; cost=50.0bps per trade
+horizon          config     hi  hi_down      split                signal     n  share  precision  up_share  flat_share  down_share  mean_fwd  median_fwd  mean_net_long  mean_net_short
+     y1 logreg/A_full/A 0.6101   0.5976 evaluation                   BUY   990 0.0209     0.5606    0.5606      0.0273      0.4121    0.0124      0.0069         0.0074             NaN
+     y1 logreg/A_full/A 0.6101   0.5976 evaluation                  HOLD 45585 0.9606        NaN    0.4493      0.0372      0.5135    0.0012     -0.0006            NaN             NaN
+     y1 logreg/A_full/A 0.6101   0.5976 evaluation                  SELL   880 0.0185     0.5545    0.4148      0.0307      0.5545   -0.0026     -0.0021            NaN         -0.0024
+     y1 logreg/A_full/A 0.6101   0.5976 evaluation ALL liquid stock-days 47455 1.0000        NaN    0.4510      0.0368      0.5122    0.0013     -0.0005            NaN             NaN
+     y5   gb/A_full/A+B 0.6482   0.6381 evaluation                   BUY   149 0.0032     0.5436    0.5436      0.0000      0.4564    0.0576      0.0009         0.0526             NaN
+     y5   gb/A_full/A+B 0.6482   0.6381 evaluation                  HOLD 46677 0.9913        NaN    0.4814      0.0007      0.5179    0.0065     -0.0016            NaN             NaN
+     y5   gb/A_full/A+B 0.6482   0.6381 evaluation                  SELL   263 0.0056     0.5475    0.4487      0.0038      0.5475   -0.0122     -0.0083            NaN          0.0072
+     y5   gb/A_full/A+B 0.6482   0.6381 evaluation ALL liquid stock-days 47089 1.0000        NaN    0.4814      0.0007      0.5179    0.0065     -0.0016            NaN             NaN
+
+Done in 502.1 min. Outputs in E:\00. Master's in AI\Sem 3\Thesis\thesis-code\results_v4_full  (start with h1_report.md)

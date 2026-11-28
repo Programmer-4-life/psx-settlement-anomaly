@@ -1,0 +1,26 @@
+[server]
+enableStaticServing = true
+
+[theme]
+base = "light"
+primaryColor = "#1f5fbf"
+backgroundColor = "#f5f6f8"
+secondaryBackgroundColor = "#eef1f5"
+textColor = "#111827"
+font = "Inter"
+headingFont = "Inter"
+baseRadius = "8px"
+borderColor = "#e2e5ea"
+
+[[theme.fontFaces]]
+family = "Inter"
+url = "app/static/fonts/inter-latin-400-normal.woff2"
+weight = 400
+
+[[theme.fontFaces]]
+family = "Inter"
+url = "app/static/fonts/inter-latin-600-normal.woff2"
+weight = 600
+
+[browser]
+gatherUsageStats = false

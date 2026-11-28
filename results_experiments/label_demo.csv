@@ -1,0 +1,5 @@
+target,model,features,accuracy,roc_auc,majority_acc,n_test,note
+Next-day direction (honest),logreg,Paper's 27 indicators (A_base),0.524,0.529,0.580,80382,80/20 chronological split; run 18 Nov 2026
+Next-day direction (honest),rf,Paper's 27 indicators (A_base),0.550,0.560,0.580,80382,80/20 chronological split; run 18 Nov 2026
+Same-day direction (close_t > close_t-1),logreg,Paper's 27 indicators (A_base),0.836,0.918,0.564,80382,80/20 chronological split; run 18 Nov 2026
+Same-day direction (close_t > close_t-1),rf,Paper's 27 indicators (A_base),0.795,0.878,0.564,80382,80/20 chronological split; run 18 Nov 2026
